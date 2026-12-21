@@ -69,6 +69,49 @@ nav details>div{position:static;box-shadow:none;background:#0003;animation:none;
 @media(orientation:portrait){.hero h1{font-size:min(14.6vw,8.6svh)}.layer{object-position:43.5% 60%}.hero-copy{top:calc(var(--head) + var(--top) + 3.5svh)}}
 @media(max-height:480px){.hero h1{font-size:12.5svh}.hero-copy{top:calc(var(--head) + 8px)}.hero-copy p{display:none}}
 @media(orientation:portrait) and (max-height:640px){.hero h1{font-size:min(12vw,7svh)}.hero-copy{top:calc(var(--head) + 8px)}.hero-copy p{font-size:15px;line-height:1.35;margin-top:6px}.layer:not(.l-sky){top:9%}.hero-act{bottom:calc(100lvh - 100svh + 14px);gap:12px}}
+/* walkthrough invitation */
+.hero-act .invite{flex:0 1 640px;display:grid;grid-template-columns:42% 1fr;text-align:left;text-decoration:none;color:var(--ink);background:linear-gradient(#fff,#e3e7f4);border-radius:10px;box-shadow:0 1px 0 #fff inset,0 9px 0 #a2762b,0 34px 60px #000a;transition:transform .2s,box-shadow .2s;overflow:hidden;min-height:164px}
+.invite:hover{transform:translateY(3px)}.invite:active{transform:translateY(8px)}
+.invite .pic{position:relative;overflow:hidden;background:var(--navy);perspective:500px}
+.invite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 60%}
+.invite .words{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.invite strong{font:700 clamp(20px,2vw,27px)/1.12 Playfair,serif;text-wrap:balance}
+.invite .words>span{font-size:15px;color:#33456f}
+.invite em{font-style:normal;align-self:start;margin-top:6px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:6px;background:var(--straw);font-weight:600;box-shadow:0 4px 0 #a2762b}
+@media(prefers-reduced-motion:no-preference){.ready .invite img{animation:stepin 7s ease-in-out infinite alternate}}
+@keyframes stepin{to{transform:scale(1.32)}}
+.hero-act{align-items:center;gap:14px 16px}.hero-act .row{flex-basis:100%;display:flex;gap:14px;justify-content:center}
+@media(max-width:560px){.hero-act .invite{grid-template-columns:36% 1fr;min-height:138px;flex-basis:100%}.invite .words{padding:12px 14px}.invite .words>span{font-size:14px;line-height:1.35}.hero-act .row .b{padding:0 14px;font-size:15px;flex:1;max-width:200px}}
+@media(max-height:480px){.hero-act .invite{min-height:0;flex-basis:560px;grid-template-columns:30% 1fr}.invite .words{padding:8px 16px;gap:2px}.invite .words>span,.hero-act .row{display:none}.invite strong{font-size:19px}}
+@media(orientation:portrait) and (max-height:640px){.hero-act .row{display:none}.invite .words>span{display:none}.hero-act .invite{min-height:116px}}
+.box .enter{position:absolute;z-index:3;left:50%;top:0;translate:-50% 0;transform:translateZ(36px);margin-top:clamp(84px,30%,150px);background:linear-gradient(#f1cb83,var(--straw));box-shadow:0 5px 0 #a2762b,0 14px 26px #0008;white-space:nowrap}
+/* walkthrough */
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d1730;color:#fff;overflow:hidden;overscroll-behavior:none}
+#tour::backdrop{background:#0b1730}#tour[open]{animation:door .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes door{from{transform:perspective(1400px) scale(.72) rotateY(-24deg);opacity:0}}
+#tour canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#tour canvas:active{cursor:grabbing}
+#tour button,#tour select{min-height:48px;border-radius:6px;font-weight:600;font-size:15px}
+.t-top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,2vw) 34px;background:linear-gradient(#0b1730f0,#0b173000);pointer-events:none}.t-top>*{pointer-events:auto}
+.t-top h2{font-size:clamp(18px,2vw,26px);margin-right:auto}
+.ghost{border:1px solid #fff6;background:#12244ae0;color:#fff;padding:0 16px}.x{width:48px;padding:12px!important}.x svg{display:block;stroke:#fff;stroke-width:2.5}
+.t-low{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:70px max(16px,2.4vw) calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0b173000,#0b1730d0 45%,#0b1730f5);display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end;pointer-events:none}.t-low>*{pointer-events:auto}
+.where h3{font-size:clamp(24px,3vw,42px)}.where p{margin-top:4px;color:#e4eaf8}.where span{font-size:14px;color:#cfd8ee}
+.t-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:end;align-items:center}
+#tour .go{padding:0 26px;border:0;background:linear-gradient(#f1cb83,var(--straw));color:#1b2036;font-size:17px;box-shadow:0 5px 0 #a2762b,0 14px 26px #0007;min-height:54px}#tour .go:active{transform:translateY(4px)}
+.back:disabled{opacity:.45;cursor:default}.rooms{max-width:190px}.rooms option,.rooms optgroup{color:#111;background:#fff}
+.bar{grid-column:1/-1;height:4px;background:#fff3;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--straw);transform-origin:0 0;transform:scaleX(0)}
+.src{grid-column:1/-1;font-size:12px;color:#cfd8ee}
+.pins button{position:absolute;left:0;top:0;padding:0 14px;border:0;background:#fff;color:var(--navy);box-shadow:0 3px 0 #a2762b,0 8px 18px #0008;white-space:nowrap}.pins button:hover{background:var(--straw)}
+.pins i{display:none;font-style:normal}.chips{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chips button{flex:none;white-space:nowrap}.mapped .chips{display:flex;justify-content:safe center}
+#tour .ghost{white-space:nowrap}@media(min-width:760px) and (min-height:480.1px){.chips.numbered{display:none!important}}
+.levels{display:none}.mapped .levels{display:flex;gap:8px;flex-wrap:wrap}.mapped :is(.where,.t-act,.bar){display:none}.levels [aria-pressed=true]{background:var(--mist);color:var(--navy)}.mapped .t-low{grid-template-columns:1fr}.mapped .levels{justify-content:center}
+.album{position:absolute;inset:78px 0 0;overflow:auto;padding:0 16px 40px;display:grid;gap:26px;justify-items:center;background:#0d1730}.album figure{margin:0;max-width:1000px}.album img{width:100%;height:auto}.plain :is(.t-low,.map,canvas){display:none}
+@media(max-width:760px),(max-height:480px){#tour .pins button:not(.lv){padding:0;width:38px;min-height:38px;border-radius:50%;box-shadow:0 2px 0 #a2762b,0 5px 12px #0008}#tour .pins button:not(.lv)::before{content:"";position:absolute;inset:-5px}.pins button:not(.lv) span{display:none}.pins i{display:inline}.chips{justify-content:start!important}}
+@media(max-width:760px){.t-low{grid-template-columns:minmax(0,1fr);gap:10px}.t-act{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:8px}.t-act .go,.t-act .askit{grid-column:1/-1}#tour .t-act .ghost{padding:0 8px}.rooms{max-width:none;width:100%;min-width:0}.t-top h2{font-size:17px;line-height:1.15}#tour .levels button{flex:1;padding:0 6px}}
+@media(max-width:400px){#tour .levels button{font-size:14px;padding:0 2px;white-space:normal;line-height:1.1;flex:1 1 0}#tour .levels{gap:5px;flex-wrap:nowrap}}
+@media(max-width:760px) and (orientation:portrait){#tour:not(.mapped) canvas{height:calc(100% - 190px)}}
+@media(orientation:portrait) and (max-height:640px){.where p{display:none}#tour .src{font-size:11px;line-height:1.35}}
+@media(max-height:480px){.t-low{padding-top:26px;padding-bottom:10px;gap:6px;grid-template-columns:minmax(0,1fr)}.where{display:flex;align-items:baseline;gap:14px}.where p{display:none}.src{font-size:10.5px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.where h3{font-size:20px;order:-1}.t-act{display:flex;flex-wrap:nowrap;justify-content:start}.t-act .go{margin-left:auto;white-space:nowrap}.t-act:has(.askit:not([hidden])) .rooms{display:none}.mapped .src{display:none}}
 /* highlights */
 .facts{position:relative;z-index:2;display:flex;background:linear-gradient(#2a4a84,#182d57);color:#fff;box-shadow:0 1px 0 #89a3d6 inset,0 -14px 30px #0005,0 12px 26px #0007}
 .win{flex:1;min-width:0;overflow:hidden}.belt,.belt ul{display:flex;margin:0;padding:0;list-style:none}
@@ -221,7 +264,7 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 <symbol id="pause" viewBox="0 0 20 20"><path fill="#fff" d="M4 2h4v16H4zM12 2h4v16h-4z"/></symbol><symbol id="play" viewBox="0 0 20 20"><path fill="#fff" d="M4 2l13 8-13 8z"/></symbol>
 </defs></svg>
 <header><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg><span>Triple Creek Realty</span></a>
-<nav id="menu" aria-label="Main"><a href="#homes">Listings</a>
+<nav id="menu" aria-label="Main"><a href="#walkthrough" data-tour>3D walkthrough</a><a href="#homes">Listings</a>
 <details><summary>Search MLS</summary><div><a href="https://www.triplecreek.com/search-bozeman-belgrade-vicinity/">Bozeman, Belgrade &amp; vicinity</a><a href="https://www.triplecreek.com/search-big-sky-vicinity/">Big Sky &amp; vicinity</a><a href="https://www.triplecreek.com/search-results/">All areas</a></div></details>
 <a href="#region">The region</a><a href="#process">Our process</a>
 <details><summary>The agency</summary><div><a href="#agency">How we work</a><a href="#team">Agents</a><a href="https://www.triplecreek.com/bozeman-refrences/">Client references</a><a href="#offices">Offices</a><a href="https://www.triplecreek.com/">Sign in on the current site</a></div></details>
@@ -234,7 +277,7 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 <img class="layer l-sky" src="sky.webp" alt=""><div class="shade"></div>
 <div class="hero-copy"><h1>Know the ground before you buy it.</h1><p>Homes, land and commercial property from Bozeman to Big Sky.</p></div>
 <img class="layer l-peak" src="peak.webp" alt=""><img class="layer l-ridge" src="ridge.webp" alt=""><img class="layer l-grass" src="grass.webp" alt="">
-<div class="hero-act"><a class="b" href="#homes">See the listings</a><a class="b dark request" href="#ask">Ask a question</a><small>Unofficial concept preview</small></div>
+<div class="hero-act"><a class="invite" href="#walkthrough" data-tour><span class="pic"><img src="hulbert.webp" alt=""></span><span class="words"><strong>Click here for a 3D walkthrough of this property of yours</strong><span>646 Hulbert Road W, Bozeman</span><em>Step inside</em></span></a><div class="row"><a class="b" href="#homes">See the listings</a><a class="b dark request" href="#ask">Ask a question</a></div><small>Unofficial concept preview</small></div>
 </div></section>
 <aside class="facts" aria-label="About the brokerage"><div class="win"><div class="belt"><ul>
 <li><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg>Founded in Big Sky in 1974</li><li><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg>In Bozeman since 2005</li><li><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg>Commercial, residential and raw land</li><li><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg>500 hours of supervised training for new agents</li><li><svg aria-hidden="true" viewBox="0 0 40 26"><use href="#creek"/></svg>You engage the whole agency</li></ul></div></div>
@@ -252,7 +295,7 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 <section class="room homes" id="homes" aria-labelledby="hh"><div class="intro"><h2 id="hh">Step up to the window.</h2><p>Six of the brokerage’s featured properties. Narrow them down here, or open the full listing.</p></div>
 <form class="finder" id="finder" action="#homes"><label>City, zip or address<input type="search" name="q" autocomplete="off" placeholder="Try Bozeman or 59716"></label>
 <label>Beds<select name="beds"><option value="0">Any</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5 or more</option></select></label>
-<label>Baths<select name="baths"><option value="0">Any</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5 or more</option></select></label>
+<label>Baths<select name="baths"><option value="0">Any</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
 <label>Top price<select name="max"><option value="0">Any</option><option value="800000">$800,000</option><option value="1750000">$1,750,000</option><option value="2300000">$2,300,000</option></select></label>
 <button class="b dark" type="reset">Clear</button></form><p class="count" role="status"></p>
 <div class="cards"></div><noscript><p><a href="https://www.triplecreek.com/featured-listings/">See the featured listings</a></p></noscript>
@@ -296,7 +339,13 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 <p class="legal">Unofficial concept preview, not the brokerage’s website. Listing details were read from triplecreek.com on December 21, 2026 and may have changed. Photos belong to their owners. Terrain: USGS and Mapzen elevation tiles.</p></section>
 </main>
 <button class="up" type="button" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16l8-9 8 9"/></svg></button><div class="toast" role="status" hidden></div>
-<script src="terrain.js"></script>
+<dialog id="tour" aria-label="3D walkthrough of 646 Hulbert Road W"><canvas aria-label="3D view. Drag to look around, tap to walk forward."></canvas><div class="pins" hidden></div><div class="album" hidden></div>
+<div class="t-top"><h2>646 Hulbert Road W</h2><button type="button" class="ghost map" aria-pressed="false">House map</button><button type="button" class="ghost x" aria-label="Close walkthrough"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+<div class="t-low"><div class="where" role="status"><span></span><h3></h3><p></p></div><div class="t-act"><button type="button" class="ghost back">Back</button><button type="button" class="ghost auto" aria-pressed="false">Play tour</button><select class="ghost rooms" aria-label="Go to a room"></select><button type="button" class="go"><b>Walk forward</b></button><button type="button" class="ghost askit" hidden>Ask about this house</button></div>
+<div class="chips" role="group" aria-label="Rooms on this level"></div>
+<div class="levels" role="group" aria-label="Choose a level"><button type="button" class="ghost" data-k="-1">Whole house</button><button type="button" class="ghost" data-k="2">Upstairs</button><button type="button" class="ghost" data-k="1">Main floor</button><button type="button" class="ghost" data-k="0">Lower level</button></div>
+<div class="bar"><i></i></div><p class="src">Built from the listing’s own photos and floor plans. Depth is approximate, not for measuring. Photos: Big Sky Country MLS. Listing office: Triple Creek Realty of Big Sky.</p></div></dialog>
+<script src="terrain.js"></script><script src="tour-data.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
@@ -324,7 +373,7 @@ btn.onclick=()=>{const on=bar.classList.toggle('run');btn.setAttribute('aria-lab
 /* listings */
 const base='https://www.triplecreek.com/property/mt/',id='/4fe8a716d23a5452c400d728/';
 const homes=[
-{img:'hulbert',name:'646 Hulbert Road W',city:'Bozeman',zip:'59718',price:2225000,beds:5,baths:5,sq:4553,mls:414818,path:'59718/bozeman/other/646-hulbert-road-w'},
+{img:'hulbert',name:'646 Hulbert Road W',city:'Bozeman',zip:'59718',price:2225000,beds:5,baths:4.5,sq:4553,mls:414818,tour3d:1,path:'59718/bozeman/other/646-hulbert-road-w'},
 {img:'first-left',name:'NHN First Left Drive',city:'Big Sky',zip:'59716',price:2499000,mls:403144,path:'59716/big-sky/other/nhn-first-left-drive'},
 {img:'happy-acres',name:'9835 Happy Acres W',city:'Bozeman',zip:'59718',price:1749000,beds:4,baths:4,sq:4936,mls:413460,path:'59718/bozeman/minor-subdivision/9835-happy-acres-w',tour:1},
 {img:'meadow-village',name:'78 Meadow Village, Unit E',city:'Big Sky',zip:'59716',price:1580000,sq:2115,mls:405004,path:'59716/big-sky/-/78-meadow-village-unit-e'},
@@ -333,7 +382,7 @@ const homes=[
 let saved=[];try{saved=JSON.parse(localStorage.getItem('tc-saved'))||[]}catch{}
 const n=x=>x.toLocaleString('en-US');
 $('.cards').innerHTML=homes.map(h=>{const u=base+h.path+id+h.mls+'/';const d=[h.beds&&h.beds+' beds',h.baths&&h.baths+' baths',h.sq&&n(h.sq)+' sq ft'].filter(Boolean).join(', ');
-return `<article class="card" data-mls="${h.mls}"><div class="box"><a class="window" href="${u}" tabindex="-1" aria-hidden="true"><img src="${h.img}.webp" alt="" loading="lazy" width="1120" height="630"></a><span class="badge${h.fresh?' new':''}">${h.fresh?'Newly listed':h.tour?'Virtual tour':'Featured'}</span><div class="tools"><button type="button" class="fav" aria-pressed="${saved.includes(h.mls)}" aria-label="Save ${h.name}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#star"/></svg></button><button type="button" class="send" aria-label="Share ${h.name}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#share"/></svg></button></div><div class="info"><h3><a href="${u}">${h.name}</a></h3><p>${h.city}, MT ${h.zip}</p><p class="price">$${n(h.price)}</p>${d?`<p>${d}</p>`:''}<small>Active. MLS# ${h.mls}. Listing office: Triple Creek Realty of Big Sky</small></div></div></article>`}).join('');
+return `<article class="card" data-mls="${h.mls}"><div class="box"><a class="window" href="${u}" tabindex="-1" aria-hidden="true"><img src="${h.img}.webp" alt="" loading="lazy" width="1120" height="630"></a><span class="badge${h.fresh?' new':''}">${h.fresh?'Newly listed':h.tour3d?'3D walkthrough':h.tour?'Virtual tour':'Featured'}</span>${h.tour3d?'<a class="b enter" href="#walkthrough" data-tour>Walk through it</a>':''}<div class="tools"><button type="button" class="fav" aria-pressed="${saved.includes(h.mls)}" aria-label="Save ${h.name}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#star"/></svg></button><button type="button" class="send" aria-label="Share ${h.name}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#share"/></svg></button></div><div class="info"><h3><a href="${u}">${h.name}</a></h3><p>${h.city}, MT ${h.zip}</p><p class="price">$${n(h.price)}</p>${d?`<p>${d}</p>`:''}<small>Active. MLS# ${h.mls}. Listing office: Triple Creek Realty of Big Sky</small></div></div></article>`}).join('');
 let tt;const toast=m=>{const t=$('.toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
 $('.cards').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const h=homes.find(x=>x.mls==b.closest('.card').dataset.mls);
 if(b.matches('.fav')){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);saved=on?[...saved,h.mls]:saved.filter(x=>x!==h.mls);try{localStorage.setItem('tc-saved',JSON.stringify(saved))}catch{}toast(on?'Saved on this device':'Removed from saved')}
@@ -417,4 +466,4 @@ $('#ask').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!
 const up=$('.up');up.onclick=()=>scrollTo({top:0,behavior:still.matches?'instant':'smooth'});let lastY=scrollY;jobs.push(()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)<6)return;lastY=y;const f=$('#ask').getBoundingClientRect(),form=f.top<innerHeight&&f.bottom>0;/* only on the way back up, never over the form */
 up.classList.toggle('on',d<0&&!form&&y>innerHeight*1.5)});
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('pageshow',queue);window.visualViewport?.addEventListener('resize',queue);still.addEventListener('change',()=>location.reload());queue();
-</script></body></html>
+</script><script src="tour.js"></script></body></html>
