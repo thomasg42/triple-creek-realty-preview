@@ -130,8 +130,8 @@ nav details>div{position:static;box-shadow:none;background:#0003;animation:none;
 .region .text{position:absolute;z-index:3;left:max(20px,5vw);top:calc(var(--head) + var(--top) + 6svh);width:min(420px,37vw);pointer-events:none}
 .region .text>*{pointer-events:auto}.region .text :is(h2,h3,p){text-shadow:0 1px 8px #0b1730,0 0 3px #0b1730}
 .region h2{font-size:clamp(30px,3.1vw,48px)}.stops{display:grid;margin-top:3svh}
-.stop{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .45s,visibility .35s}
-.stop.on{opacity:1;visibility:visible;transform:none}
+.stop{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .12s,transform 0s .12s,visibility .12s}
+.stop.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .12s,transform .4s .12s,visibility 0s .12s}
 .stop p{margin:10px 0 20px;color:#dbe3f6}
 .tag{position:absolute;z-index:2;left:0;top:0;pointer-events:none;will-change:transform;font-weight:600;font-size:15px;white-space:nowrap;text-shadow:0 1px 6px #000,0 0 2px #000}
 .tag:before{content:"";position:absolute;left:0;bottom:-46px;width:2px;height:46px;background:linear-gradient(#fff,var(--straw))}
@@ -171,29 +171,16 @@ nav details>div{position:static;box-shadow:none;background:#0003;animation:none;
 /* parcel */
 .parcel{position:relative;height:400svh;background:linear-gradient(#16294f,#2b4576 60%,#8896bd);color:#fff}
 .parcel .text{position:absolute;z-index:3;left:max(20px,6vw);top:calc(var(--head) + var(--top) + 6svh);width:min(440px,38vw)}
-.model{position:absolute;left:69%;top:57%;width:0;height:0;perspective:1500px}
-.turn,.turn *{transform-style:preserve-3d}
-.turn{position:absolute;--s:min(35vw,56svh);transform:rotateX(60deg) rotateZ(var(--spin,-40deg))}
-.sheet{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);transform:translateZ(calc(var(--s)*var(--z,0)));opacity:var(--o,1)}
-.sheet svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.side{position:absolute;background:linear-gradient(#7b5a36,#4a3423 70%,#30231a);height:calc(var(--s)*.12);width:var(--s);left:0}
-.side.f{top:100%;transform-origin:top;transform:rotateX(-90deg)}.side.r{left:100%;top:0;transform-origin:0 0;transform:rotateZ(90deg) rotateX(-90deg);filter:brightness(.72)}
-.side.k{top:0;transform-origin:top;transform:rotateX(-90deg);filter:brightness(.6)}.side.l{left:0;top:0;transform-origin:0 0;transform:rotateZ(90deg) rotateX(-90deg);filter:brightness(.85)}
-.house{position:absolute;left:36%;top:34%;--w:calc(var(--s)*.27);--d:calc(var(--s)*.19);--h:calc(var(--s)*.13);width:var(--w);height:var(--d)}
-.wall{position:absolute;background:linear-gradient(#cfa877,#a87d4c)}
-.wall.s{width:var(--w);height:var(--h);left:0;top:100%;transform-origin:top;transform:rotateX(90deg);background:linear-gradient(90deg,#0000 12%,#ffe4a0 12% 28%,#0000 28% 42%,#3a2a20 42% 56%,#0000 56% 70%,#ffe4a0 70% 88%,#0000 88%) 0 40%/100% 46% no-repeat,linear-gradient(#b98d5b,#d9b483)}
-.wall.n{width:var(--w);height:var(--h);left:0;top:0;transform-origin:top;transform:rotateX(90deg)}
-.wall.e,.wall.w{width:var(--d);height:calc(var(--h)*1.75);top:0;transform-origin:0 0;background:linear-gradient(#94683c,#c4966a);clip-path:polygon(0 0,100% 0,100% 57%,50% 100%,0 57%)}
-.wall.e{left:100%;transform:rotateZ(90deg) rotateX(90deg)}.wall.w{left:0;transform:rotateZ(90deg) rotateX(90deg)}
-.roof{position:absolute;left:-6%;width:112%;height:calc(var(--d)*.76);background:repeating-linear-gradient(90deg,#33415f 0 6px,#26324c 6px 12px)}
-.roof.a{top:calc(var(--d)*-.12);transform-origin:top;transform:translateZ(calc(var(--h)*.86)) rotateX(38deg)}
-.roof.c{bottom:calc(var(--d)*-.12);transform-origin:bottom;transform:translateZ(calc(var(--h)*.86)) rotateX(-38deg);filter:brightness(1.5)}
-.tree{position:absolute;width:calc(var(--s)*.1);height:calc(var(--s)*.2);transform-origin:bottom}
-.tree i{position:absolute;inset:0;background:linear-gradient(#5d8a52,#1f4631);clip-path:polygon(50% 0,72% 36%,62% 36%,86% 68%,70% 68%,100% 94%,56% 94%,56% 100%,44% 100%,44% 94%,0 94%,30% 68%,14% 68%,38% 36%,28% 36%);transform-origin:50% 100%;transform:rotateX(-90deg)}
-.tree i+i{transform:rotateZ(90deg) rotateX(-90deg);filter:brightness(.75)}
+.model{position:absolute;left:68%;top:56%;width:0;height:0}
+.land{position:absolute;--w:min(48vw,88svh);width:var(--w);aspect-ratio:2267/2871;transform:translate(-50%,-50%)}
+.land:before{content:"";position:absolute;left:4%;right:4%;top:66%;height:36%;background:radial-gradient(closest-side,#050b18b0,#0000)}
+.slab{position:absolute;will-change:transform}.slab img{display:block;width:100%;height:auto}
+.s-rock{left:3.31%;top:71.82%;width:93.38%}.s-pipes{left:3.04%;top:57.89%;width:93.96%}.s-grade{left:2.6%;top:44.1%;width:94.84%}.s-meadow{left:2.21%;top:23.72%;width:95.72%}.s-home{left:1.59%;top:1.81%;width:96.78%}
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
 .note{font-size:14px;color:#dbe3f6;position:absolute;z-index:3;right:20px;bottom:16px}
-@media(max-width:820px),(orientation:portrait){.parcel .text{width:auto;right:20px;top:calc(var(--head) + var(--top) + 2.5svh)}.parcel h2{font-size:clamp(28px,8vw,48px)}.model{left:50%;top:62%}.turn{--s:min(68vw,38svh)}.parcel .stop p{margin-bottom:0}.parcel .note{left:20px;right:20px;text-align:center}}
-@media(max-height:480px){.parcel .text{width:42vw;right:auto;top:calc(var(--head) + 6px)}.parcel h2{font-size:24px}.model{left:72%;top:62%}.turn{--s:58svh}}
+@media(max-width:820px),(orientation:portrait){.parcel .text{width:auto;right:20px;top:calc(var(--head) + var(--top) + 2.5svh)}.parcel h2{font-size:clamp(28px,8vw,48px)}.model{left:50%;top:67%}.land{--w:min(94vw,56svh)}.parcel .stop p{margin-bottom:0}.parcel .note{left:20px;right:20px;text-align:center}}
+@media(max-height:480px){.parcel .text{width:42vw;right:auto;top:calc(var(--head) + 6px)}.parcel h2{font-size:24px}.model{left:72%;top:58%}.land{--w:min(44vw,82svh)}}
+@media(max-width:340px) and (orientation:portrait){.model{top:68.5%}.land{--w:88vw}}
 /* steps */
 .steps{background:#8896bd;padding:clamp(60px,8vw,110px) max(20px,(100vw - 1320px)/2)}
 .steps h2{font-size:clamp(30px,3.4vw,48px)}
@@ -251,7 +238,7 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 .toast{position:fixed;z-index:60;left:50%;bottom:26px;translate:-50% 0;background:#fff;color:var(--navy);font-weight:600;padding:12px 20px;border-radius:6px;box-shadow:0 14px 34px #0008}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}
 .hero{height:100lvh}.ready :is(.layer,.hero-copy,.hero-act){animation:none!important}
-.region{height:auto}.parcel{height:auto}.parcel .pin{height:auto;position:relative;padding:100px 20px 60px}.parcel .text{position:static;width:auto;max-width:620px}.parcel .stops{display:block}.parcel .stop{opacity:1;visibility:visible;transform:none;margin-top:20px}.model{position:relative;left:50%;top:auto;margin-top:min(36vw,38svh);height:min(34vw,36svh)}
+.region{height:auto}.parcel{height:auto}.parcel .pin{height:auto;position:relative;padding:100px 20px 60px}.parcel .text{position:static;width:auto;max-width:620px}.parcel .stops{display:block}.parcel .stop{opacity:1;visibility:visible;transform:none;margin-top:20px}.model{position:relative;left:50%;top:auto;height:calc(min(94vw,56svh)*.8);margin-top:30px}.land{--w:min(94vw,56svh);top:50%}
 .parcel .note{position:static;text-align:center}
 .places{height:auto}.places .pin{height:auto;position:relative;padding:110px 20px 60px;display:grid;gap:80px;justify-items:center}.places h2{position:static}.photo{position:relative;left:auto;top:auto;translate:none;transform:none!important;opacity:1!important;visibility:visible!important}.dots{display:none}.facts button{display:none}}
 </style></head><body>
@@ -305,11 +292,13 @@ form#ask>:is(h3,p,.wide,.b,[role=status]){grid-column:1/-1}#ask h3{font-size:30p
 <div class="stop on"><h3>1. Initial analysis</h3><p>Due diligence comes first: what the ground is, where its lines run and what it can carry.</p></div>
 <div class="stop"><h3>2. Development and implementation</h3><p>Access, utilities and lots go on paper before anything goes in the dirt.</p></div>
 <div class="stop"><h3>3. Purchase or sell</h3><p>The project comes together, and you decide from facts you have already checked.</p></div></div></div>
-<div class="model" aria-hidden="true"><div class="turn">
-<div class="sheet" data-s="0"><i class="side k"></i><i class="side l"></i><i class="side f"></i><i class="side r"></i><svg viewBox="0 0 400 400"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91a35d"/><stop offset=".55" stop-color="#6f8a4b"/><stop offset="1" stop-color="#4d6c3e"/></linearGradient></defs><path fill="url(#gr)" d="M0 0h400v400H0z"/><g fill="none" stroke="#33502c" stroke-width="2" opacity=".55"><path d="M0 60C90 20 180 90 400 30M0 110C110 60 200 150 400 80M0 170C120 110 230 210 400 140M0 235c130-60 250 50 400-20M0 300c140-50 270 40 400-15M0 360c150-40 270 30 400-10"/></g><path d="M330 0c-40 90 30 150-10 230s10 120-20 170" fill="none" stroke="#5b93b8" stroke-width="15"/></svg></div>
-<div class="sheet" data-s="1"><svg viewBox="0 0 400 400"><path d="M12 12h376v376H12z" fill="#cfe0ff26" stroke="#fff" stroke-width="4" stroke-dasharray="16 9"/><g fill="#e3b563"><circle cx="12" cy="12" r="9"/><circle cx="388" cy="12" r="9"/><circle cx="388" cy="388" r="9"/><circle cx="12" cy="388" r="9"/></g></svg></div>
-<div class="sheet" data-s="2"><svg viewBox="0 0 400 400"><path d="M12 12h376v376H12z" fill="#1f376659" stroke="#d7dcee" stroke-width="2"/><path d="M60 400C70 300 120 270 230 262H400" fill="none" stroke="#e8e4da" stroke-width="22"/><path d="M60 400C70 300 120 270 230 262H400" fill="none" stroke="#7a7f8c" stroke-width="2" stroke-dasharray="10 8"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M120 110h140v110H120zM30 110h90v110H30zM160 295h110v82H160z"/></g><path d="M200 262V180M215 262v115" stroke="#6fd0ff" stroke-width="5"/><path d="M185 262V180" stroke="#e3b563" stroke-width="5"/></svg></div>
-<div class="sheet" data-s="3"><div class="house"><i class="wall n"></i><i class="wall w"></i><i class="wall s"></i><i class="wall e"></i><i class="roof a"></i><i class="roof c"></i></div><div class="tree" style="left:6%;top:4%"><i></i><i></i></div><div class="tree" style="left:18%;top:-6%"><i></i><i></i></div><div class="tree" style="left:68%;top:0%"><i></i><i></i></div><div class="tree" style="left:62%;top:68%"><i></i><i></i></div></div>
+<div class="model" aria-hidden="true"><div class="land">
+<div class="slab s-rock"><img src="land-rock.webp" width="1457" height="525" alt="" loading="lazy" decoding="async"></div>
+<div class="slab s-pipes"><img src="land-pipes.webp" width="1466" height="487" alt="" loading="lazy" decoding="async"></div>
+<div class="slab s-grade"><img src="land-grade.webp" width="1479" height="431" alt="" loading="lazy" decoding="async"></div>
+<div class="slab s-meadow"><img src="land-meadow.webp" width="1493" height="528" alt="" loading="lazy" decoding="async"></div>
+<svg class="lines" viewBox="525 35 750 950"><path d="M543 361 900 260l358 100-358 116z" fill="#cfe0ff1c" stroke="#fff" stroke-width="3" stroke-dasharray="11 7"/><g fill="#e3b563" stroke="#10203f" stroke-width="1.5"><circle cx="543" cy="361" r="7"/><circle cx="900" cy="260" r="7"/><circle cx="1258" cy="360" r="7"/><circle cx="900" cy="476" r="7"/></g></svg>
+<div class="slab s-home"><img src="land-home.webp" width="1510" height="613" alt="" loading="lazy" decoding="async"></div>
 </div></div><p class="note">Illustrative parcel, not a real listing.</p></div></section>
 
 <section class="steps" aria-labelledby="sh"><h2 id="sh">Buying or selling, one step up at a time.</h2><ol>
@@ -445,10 +434,15 @@ tabs.forEach((b,j)=>b.onclick=()=>{manual=j;yaw=0;if(still.matches)queue();else 
 let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,yaw];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=clamp(drag[1]+(e.clientX-drag[0])/innerWidth*1.8,-.9,.9);queue()}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 jobs.push(draw)}
 /* parcel */
-{const sec=$('.parcel'),sh=[...sec.querySelectorAll('.sheet')],turn=sec.querySelector('.turn');jobs.push(()=>{if(!near(sec))return;const t=still.matches?1:prog(sec);stops(sec,t<.36?0:t<.68?1:2);
-const lift=ease(.03,.26,t)*(1-ease(.7,.93,t));const z=[-.12,.15+.02,.42,.68],o=[1,ease(.04,.16,t),ease(.3,.44,t),ease(.6,.76,t)],flat=[0,.004,.008,.012];
-sh.forEach((s,i)=>{s.style.setProperty('--z',(flat[i]+(z[i]-flat[i])*lift+(i?.0:0)+(i===3?(1-o[3])*.35:0)).toFixed(4));s.style.setProperty('--o',o[i].toFixed(3));s.style.visibility=o[i]<.01?'hidden':'visible'});
-turn.style.setProperty('--spin',(-62+t*50).toFixed(2)+'deg')})}
+{const sec=$('.parcel'),land=sec.querySelector('.land'),q=n=>sec.querySelector(n),lines=q('.lines');
+/* how far each level drops to rest on the one below, as a share of the box width; rock never moves */
+const parts=[[q('.s-pipes'),.112],[q('.s-grade'),.246],[q('.s-meadow'),.392],[lines,.392]],home=q('.s-home');
+const down=(el,y)=>el.style.transform=`translate3d(0,calc(var(--w)*${y.toFixed(4)}),0)`;
+jobs.push(()=>{if(!near(sec))return;const t=still.matches?1:prog(sec);stops(sec,t<.36?0:t<.68?1:2);
+const apart=ease(.05,.34,t)*(1-ease(.5,.74,t)),shut=1-apart,come=ease(.66,.84,t),fade=ease(.66,.72,t),room=ease(.56,.7,t),mark=ease(.03,.1,t)*(1-ease(.5,.6,t)),homeY=.565*shut-.1*(1-come),open=.333+.392*shut;
+parts.forEach(([el,d])=>down(el,d*shut));down(home,homeY);home.style.opacity=fade.toFixed(3);home.style.visibility=fade<.01?'hidden':'visible';lines.style.opacity=mark.toFixed(3);
+/* keep whatever is showing centred, and make room before the house arrives */
+const top=open+(.023+homeY-open)*room;land.style.transform=`translate(-50%,-50%) translate3d(0,calc(var(--w)*${(.6333-(top+1.243)/2).toFixed(4)}),0)`})}
 /* photo flythrough */
 {const sec=$('.places'),ph=[...sec.querySelectorAll('.photo')],dots=$('.dots');ph.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1)+': '+p.innerText.trim());b.onclick=()=>jump(sec,i/(ph.length-1));dots.append(b)});
 jobs.push(()=>{if(still.matches||!near(sec))return;const t=prog(sec)*(ph.length-1),wide=innerWidth>innerHeight;ph.forEach((p,i)=>{const d=i-t,side=(i%2?1:-1);/* d>0 ahead, d<0 passed */
